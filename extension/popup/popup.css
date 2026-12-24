@@ -1,0 +1,329 @@
+:root {
+  color-scheme: light;
+  --ink: #17223d;
+  --muted: #6a7792;
+  --violet: #5b36d6;
+  --violet-deep: #2c1b77;
+  --mint: #49e2c1;
+  --line: #e9e9f5;
+  --paper: #ffffff;
+  --bg: #f3f1fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 360px;
+  min-height: 100px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  position: relative;
+  margin: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(91, 54, 214, 0.1);
+  border-radius: 22px;
+  background: var(--paper);
+  box-shadow: 0 18px 45px rgba(34, 25, 88, 0.13), 0 2px 6px rgba(34, 25, 88, 0.06);
+}
+
+.hero {
+  position: relative;
+  padding: 19px 20px 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 91% 10%, rgba(73, 226, 193, 0.33), transparent 33%),
+    linear-gradient(135deg, #241561 0%, #35208d 46%, #5b36d6 100%);
+  color: #fff;
+}
+
+.hero::after {
+  position: absolute;
+  right: -36px;
+  bottom: -68px;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 24px rgba(255, 255, 255, 0.035), 0 0 0 48px rgba(255, 255, 255, 0.025);
+  content: "";
+  pointer-events: none;
+}
+
+.hero-glow {
+  position: absolute;
+  top: -95px;
+  right: 70px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: rgba(115, 86, 255, 0.55);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.hero-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.hero-icon {
+  flex: 0 0 auto;
+  border-radius: 12px;
+  box-shadow: 0 5px 16px rgba(8, 3, 40, 0.33);
+}
+
+.eyebrow {
+  flex: 1 1 auto;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.version {
+  position: relative;
+  z-index: 1;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+h1 {
+  position: relative;
+  z-index: 1;
+  margin: 16px 0 6px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+h1 span {
+  color: var(--mint);
+}
+
+.hero-lead {
+  position: relative;
+  z-index: 1;
+  max-width: 270px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12.5px;
+  line-height: 1.42;
+}
+
+.status {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 14px 16px 0;
+  padding: 11px 12px;
+  border: 1px solid #d7f4eb;
+  border-radius: 13px;
+  background: #f1fcf8;
+}
+
+.status[data-state="idle"],
+.status[data-state="checking"] {
+  border-color: #e8e6f6;
+  background: #f8f7fd;
+}
+
+.status-dot {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: #2ccca9;
+  box-shadow: 0 0 0 4px rgba(44, 204, 169, 0.14);
+}
+
+.status[data-state="idle"] .status-dot,
+.status[data-state="checking"] .status-dot {
+  background: #8b93b2;
+  box-shadow: 0 0 0 4px rgba(139, 147, 178, 0.13);
+}
+
+.status-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.status-copy strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.status-copy span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.steps {
+  display: grid;
+  gap: 12px;
+  padding: 16px 18px 3px;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.step-number {
+  flex: 0 0 auto;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 8px;
+  background: #f0ebff;
+  color: var(--violet);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.step strong {
+  display: block;
+  margin: 1px 0 1px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.step p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.map-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 13px 16px 0;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: #f6f3ff;
+  color: #56617b;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.map-tip-mark {
+  flex: 0 0 auto;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #35208d, #5b36d6);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.cta {
+  display: flex;
+  width: calc(100% - 32px);
+  min-height: 43px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 16px 0;
+  padding: 0 10px 0 16px;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #2c1b77 0%, #4b2cc0 55%, #5b36d6 100%);
+  box-shadow: 0 8px 17px rgba(69, 42, 177, 0.22);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.cta:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 10px 21px rgba(69, 42, 177, 0.3);
+  transform: translateY(-1px);
+}
+
+.cta:active {
+  transform: translateY(0);
+}
+
+.cta:focus-visible {
+  outline: 3px solid rgba(91, 54, 214, 0.32);
+  outline-offset: 2px;
+}
+
+.cta-arrow {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.13);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.footnote {
+  margin: 11px 18px 16px;
+  color: #8a94aa;
+  font-size: 10.5px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: #f0eff8;
+  color: #596481;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta {
+    transition: none;
+  }
+}

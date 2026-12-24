@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CianFullMap</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="card">
+      <header class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-row">
+          <img class="hero-icon" src="../icons/icon48.png" width="44" height="44" alt="">
+          <span class="eyebrow">Расширение для Циан</span>
+          <span class="version">1.9.2</span>
+        </div>
+        <h1>Cian<span>FullMap</span></h1>
+        <p class="hero-lead">Цены — по видимой области, а не по выбранному городу.</p>
+      </header>
+
+      <section class="status" id="status" data-state="checking" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div class="status-copy">
+          <strong id="status-title">Проверяем вкладку…</strong>
+          <span id="status-text">Сейчас станет понятно, открыта ли карта Циан.</span>
+        </div>
+      </section>
+
+      <section class="steps" aria-label="Как работает расширение">
+        <div class="step">
+          <span class="step-number">1</span>
+          <div>
+            <strong>Откройте карту Циан</strong>
+            <p>Регион из адреса уберётся автоматически.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-number">2</span>
+          <div>
+            <strong>Двигайте и масштабируйте карту</strong>
+            <p>Можно смотреть любую точку России.</p>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-number">3</span>
+          <div>
+            <strong>Цены появятся сами</strong>
+            <p>Ориентир — только область просмотра.</p>
+          </div>
+        </div>
+      </section>
+
+      <p class="map-tip">
+        <span class="map-tip-mark" aria-hidden="true">₽</span>
+        <span>Дальность показа цен настраивается круглой кнопкой на карте.</span>
+      </p>
+
+      <button class="cta" id="open-map" type="button">
+        <span>Открыть карту без региона</span>
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <p class="footnote">
+        Работает на <code>cian.ru/map</code>. Без сбора данных и сторонних запросов.
+      </p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

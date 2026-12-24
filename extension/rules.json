@@ -1,0 +1,40 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://\\1cian.ru/map/\\2\\3\\4"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://([^/?#]+\\.)?cian\\.ru/map/(.*?)([?&])region=[^&#]*&(.*)$",
+      "requestMethods": [
+        "get"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://\\1cian.ru/map/\\2"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https://([^/?#]+\\.)?cian\\.ru/map/(.*?)[?&]region=[^&#]*$",
+      "requestMethods": [
+        "get"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  }
+]

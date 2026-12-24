@@ -1,0 +1,11 @@
+{
+  "name": "cian-full-map",
+  "version": "1.9.2",
+  "private": true,
+  "description": "Chrome-расширение: цены на карте Циан по видимой области без привязки к региону.",
+  "scripts": {
+    "test": "node tests/run-tests.mjs",
+    "icons": "python tools/make_icons.py",
+    "pack": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/pack.ps1"
+  }
+}
